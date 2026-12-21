@@ -4,7 +4,8 @@
   --up:#5EE08A;--down:#FF6B6B;--gold:#F2C14E;--silver:#C9D3DD;--bronze:#D08C4A;
 }
 *{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+/* Estää Android-selainten tekstin automaattisen suurennuksen (font boosting) */
+html *{max-height:1000000px;}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
 a{color:inherit;}
 
