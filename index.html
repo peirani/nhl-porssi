@@ -64,6 +64,68 @@
 </div></nav>
 
 <main class="wrap">
+  <!-- ===== JOULUBANNERI (näkyy 20.12.–6.1., katoaa itsestään) ===== -->
+  <div id="joulu" style="display:none;position:relative;margin:0 0 14px;border-radius:12px;overflow:hidden;line-height:0;">
+    <img src="joulu.png" alt="Hyvää joulua NHL Pörssin väelle!" style="width:100%;height:auto;display:block;">
+    <canvas id="joululumi" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  </div>
+  <script>
+  (function () {
+    var nyt = new Date(), kk = nyt.getMonth() + 1, pv = nyt.getDate();
+    if (!((kk === 12 && pv >= 20) || (kk === 1 && pv <= 6))) return;   // muulloin banneria ei näytetä
+    var laatikko = document.getElementById('joulu');
+    laatikko.style.display = 'block';
+
+    // "Vähennä liikettä" -asetus päällä: pelkkä kuva, ei animaatiota
+    var vahennaLiiketta = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var cv = document.getElementById('joululumi'), ctx = cv.getContext('2d');
+    var L = 0, K = 0, hiutaleet = [], kaynnissa = false, nakyvissa = true, edellinen = 0;
+
+    function koko() {
+      var r = laatikko.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      L = r.width; K = r.height;
+      cv.width = Math.round(L * dpr); cv.height = Math.round(K * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var maara = Math.round(L / 9);                       // ~170 hiutaletta leveällä näytöllä, vähemmän puhelimessa
+      while (hiutaleet.length < maara) hiutaleet.push(uusi(true));
+      hiutaleet.length = maara;
+    }
+    function uusi(alku) {
+      var s = Math.random();                               // syvyys: 0 = kaukana, 1 = lähellä
+      return { x: Math.random() * L, y: alku ? Math.random() * K : -6,
+               r: 0.8 + s * 2.4, v: 12 + s * 38, a: 0.45 + s * 0.5,
+               h: Math.random() * 6.28, hv: 0.6 + Math.random() * 1.2, hl: 6 + s * 14 };
+    }
+    function piirra(t) {
+      if (!kaynnissa) return;
+      var dt = edellinen ? Math.min((t - edellinen) / 1000, 0.05) : 0; edellinen = t;
+      ctx.clearRect(0, 0, L, K);
+      for (var i = 0; i < hiutaleet.length; i++) {
+        var f = hiutaleet[i];
+        f.y += f.v * dt; f.h += f.hv * dt;
+        var x = f.x + Math.sin(f.h) * f.hl;
+        if (f.y > K + 6) { hiutaleet[i] = uusi(false); continue; }
+        ctx.globalAlpha = f.a; ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+      requestAnimationFrame(piirra);
+    }
+    function paivitaTila() {
+      var saa = nakyvissa && !document.hidden && !(vahennaLiiketta && vahennaLiiketta.matches);
+      if (saa && !kaynnissa) { kaynnissa = true; edellinen = 0; requestAnimationFrame(piirra); }
+      if (!saa && kaynnissa) { kaynnissa = false; ctx.clearRect(0, 0, L, K); }
+    }
+    koko();
+    window.addEventListener('resize', koko);
+    document.addEventListener('visibilitychange', paivitaTila);
+    if (vahennaLiiketta && vahennaLiiketta.addEventListener) vahennaLiiketta.addEventListener('change', paivitaTila);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { nakyvissa = e[0].isIntersecting; paivitaTila(); }).observe(laatikko);
+    }
+    paivitaTila();
+  })();
+  </script>
+  <!-- ===== /JOULUBANNERI ===== -->
   <div class="updated" id="paivitetty"></div>
   <div class="card">
     <table>
