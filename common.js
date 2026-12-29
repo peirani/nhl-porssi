@@ -76,3 +76,13 @@ function haeData(nimi) {
   a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 15.28 9.6 19.3c.36 0 .52-.16.71-.35l1.7-1.63 3.53 2.58c.65.36 1.11.17 1.29-.6l2.33-10.94c.21-.97-.35-1.35-.98-1.11L4.47 12.3c-.94.37-.93.9-.16 1.14l3.5 1.09 8.12-5.12c.38-.25.73-.11.44.14z"/></svg>NHL Uutiset';
   paikka.appendChild(a);
 })();
+
+// Maininta käyntien tilastoinnista kaikkien sivujen alareunaan
+(function() {
+  var paikka = document.querySelector('main.wrap');
+  if (!paikka) return;
+  var p = document.createElement('div');
+  p.textContent = 'Sivun käyntejä tilastoidaan Umamilla ilman evästeitä.';
+  p.style.cssText = 'font-size:12px;color:var(--muted);text-align:center;padding:6px 10px 0;';
+  paikka.appendChild(p);
+})();
