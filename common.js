@@ -1,16 +1,12 @@
 // Yhteiset apufunktiot kaikille sivuille
 
-// Google Analytics (mittaustunnus G-D9YG4FNJRC, striimi "NHL Pörssi GitHub")
+// Umami-kävijäseuranta (cloud.umami.is)
 (function() {
-  var GA_ID = 'G-D9YG4FNJRC';
   var s = document.createElement('script');
   s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id', 'b48a7f8e-932e-4cc7-a1b8-ea90456eca79');
   document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function() { dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', GA_ID);
 })();
 
 // Kuvakkeet ja sovellustiedot kaikille sivuille (aloitusnäytön kuvake, välilehden kuvake)
